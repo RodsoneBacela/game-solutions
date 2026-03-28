@@ -1,0 +1,15 @@
+node_modules/
+server/node_modules/
+client/node_modules/
+client/dist/
+server/logs/
+server/sql/
+server/.env
+.DS_Store
+*.log
+
+.env
+.ev.exemple
+
+DEPLOY.md
+

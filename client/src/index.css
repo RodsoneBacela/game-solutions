@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #080C10; color: #E8EDF2; }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #0D1219; }
+  ::-webkit-scrollbar-thumb { background: #2A4060; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #00D4FF; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-display font-bold text-sm tracking-wide cursor-pointer border-none transition-all duration-150 whitespace-nowrap;
+    background: linear-gradient(135deg, #F5A623, #FF8C00);
+    color: #000;
+    box-shadow: 0 0 15px rgba(245,166,35,.2);
+  }
+  .btn-primary:hover { opacity: .85; transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-display font-bold text-sm tracking-wide cursor-pointer transition-all duration-150 whitespace-nowrap bg-transparent border border-border text-slate-400;
+  }
+  .btn-ghost:hover { @apply border-border-glow text-white; }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-display font-bold text-sm tracking-wide cursor-pointer transition-all duration-150 whitespace-nowrap bg-accent-red/10 border border-accent-red/30 text-accent-red;
+  }
+  .btn-danger:hover { @apply bg-accent-red/20; }
+
+  .btn-green {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-display font-bold text-sm tracking-wide cursor-pointer transition-all duration-150 whitespace-nowrap bg-accent-green/10 border border-accent-green/30 text-accent-green;
+  }
+  .btn-green:hover { @apply bg-accent-green/20; }
+
+  .btn-sm { @apply px-2.5 py-1.5 text-xs; }
+
+  .card { @apply bg-surface-card border border-border rounded-2xl overflow-hidden; }
+  .card-header { @apply flex items-center justify-between px-5 py-4 border-b border-border; }
+  .card-title { @apply font-display font-semibold text-base tracking-wide; }
+
+  .form-input {
+    @apply w-full bg-surface-input border border-border text-white rounded-lg px-3 py-2.5 text-sm transition-colors outline-none placeholder-slate-600;
+  }
+  .form-input:focus { @apply border-accent-teal ring-1 ring-accent-teal/20; }
+  .form-input:disabled { @apply opacity-50 cursor-not-allowed; }
+
+  .form-label {
+    @apply block text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1.5 font-display;
+  }
+
+  .kpi-card {
+    @apply bg-surface-card border border-border rounded-xl p-5 flex items-center gap-4 transition-all duration-150;
+  }
+  .kpi-card:hover { @apply -translate-y-0.5 border-border-glow; }
+
+  .data-table { @apply w-full; }
+  .data-table th {
+    @apply px-4 py-2.5 text-left text-[10px] font-bold uppercase tracking-widest text-slate-500 font-display bg-surface-panel border-b border-border whitespace-nowrap;
+  }
+  .data-table td { @apply px-4 py-2.5 text-sm align-middle border-b border-border/50; }
+  .data-table tr:hover td { @apply bg-surface-hover/50; }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-2.5 text-sm font-medium border-l-[3px] transition-all duration-150 border-transparent text-slate-400;
+  }
+  .nav-item:hover { @apply text-white bg-surface-hover border-border-glow; }
+  .nav-item.active { @apply text-brand bg-brand/10 border-brand; }
+
+  .station-occupied { position: relative; overflow: hidden; }
+  .station-occupied::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00D4FF, transparent);
+    animation: scan 2.5s linear infinite;
+    opacity: .4;
+  }
+}
